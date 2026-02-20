@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class Estimate : UpdatableModel, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
+    public class Estimate : ModelWithDate, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
     {
         [JsonProperty("status")]
         public string Status { get; set; }
@@ -17,8 +17,6 @@ namespace FreeAgent.Models
         public Uri Project { get; set; }
         [JsonProperty("reference")]
         public string Reference { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("currency")]
         public string Currency { get; set; }
         [JsonProperty("notes")]

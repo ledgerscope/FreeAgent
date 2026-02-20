@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class BankTransactionExplanation : UpdatableModel, IAttachmentModel, IRemoveUrlOnSerialization
+    public class BankTransactionExplanation : ModelWithDate, IAttachmentModel, IRemoveUrlOnSerialization
     {
         [JsonProperty("bank_account")]
         public Uri BankAccount { get; set; }
@@ -17,8 +17,6 @@ namespace FreeAgent.Models
         public string EcStatus { get; set; }
         [JsonProperty("place_of_supply")]
         public string PlaceOfSupply { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("gross_value")]
         public decimal GrossValue { get; set; }
         [JsonProperty("sales_tax_rate")]

@@ -3,7 +3,7 @@ using System;
 
 namespace FreeAgent.Models
 {
-    public abstract class ControlTransactionModel : UpdatableModel
+    public abstract class ControlTransactionModel : ModelWithDate
     {
         [JsonProperty("status")]
         public string Status { get; set; }
@@ -17,8 +17,6 @@ namespace FreeAgent.Models
         public Uri Project { get; set; }
         [JsonProperty("reference")]
         public string Reference { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("due_on")]
         public DateTime DueOn { get; set; }
         [JsonProperty("due_value")]

@@ -5,14 +5,12 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class BankTransaction : UpdatableModel, IRemoveUrlOnSerialization
+    public class BankTransaction : ModelWithDate, IRemoveUrlOnSerialization
     {
         [JsonProperty("amount")]
         public decimal Amount { get; set; }
         [JsonProperty("bank_account")]
         public Uri BankAccount { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("description")]
         public string Description { get; set; }
         [JsonProperty("full_description")]

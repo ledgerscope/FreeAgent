@@ -8,14 +8,12 @@ namespace FreeAgent.Models
     /// <summary>
     /// Only available for UK companies (i.e. those which support payroll in FreeAgent)
     /// </summary>
-    public class Period : UpdatableModel, IRemoveUrlOnSerialization
+    public class Period : ModelWithDate, IRemoveUrlOnSerialization
     {
         [JsonProperty("period")]
         public int PayrollPeriod { get; set; }
         [JsonProperty("frequency")]
         public string Frequency { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("status")]
         public string Status { get; set; }
         [JsonProperty("employment_allowance_claimed")]
