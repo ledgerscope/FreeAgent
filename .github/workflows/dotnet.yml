@@ -11,6 +11,9 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      packages: write
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v5
@@ -19,9 +22,6 @@ jobs:
       uses: actions/setup-dotnet@v5
       with:
         dotnet-version: '10.x'
-
-    - name: Setup NuGet
-      run: dotnet nuget add source "https://pkgs.dev.azure.com/ledgerscope/_packaging/LSFeed/nuget/v3/index.json" --name LSFeed -u ledgerscope --password ${{ secrets.LEDGERSCOPEDEVOPS }} --store-password-in-clear-text
 
     - name: Restore dependencies
       run: dotnet restore
@@ -33,4 +33,4 @@ jobs:
       run: dotnet pack -p:PackageVersion=0.3.$GITHUB_RUN_NUMBER
       
     - name: Publish
-      run: dotnet nuget push -s LSFeed --api-key az "**/*.nupkg"
+      run: dotnet nuget push --source "https://nuget.pkg.github.com/ledgerscope/index.json" --api-key ${{ secrets.GITHUB_TOKEN }} "**/*.nupkg"
