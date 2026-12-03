@@ -41,6 +41,8 @@ namespace FreeAgent.Models
         public string ChequeNumber { get; set; }
         [JsonProperty("attachment")]
         public Attachment Attachment { get; set; }
+        [JsonProperty("attachments")]
+        public List<Attachment> Attachments { get; set; }
         [JsonProperty("marked_for_review")]
         public bool MarkedForReview { get; set; }
         [JsonProperty("is_money_in")]
