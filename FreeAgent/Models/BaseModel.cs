@@ -17,6 +17,12 @@ namespace FreeAgent.Models
         public DateTime CreatedAt { get; set; }
     }
 
+    public abstract class ModelWithDate : UpdatableModel
+    {
+        [JsonProperty("dated_on")]
+        public DateTime DatedOn { get; set; }
+    }
+
     public interface IAttachmentModel
     {
         Attachment Attachment { get; set; }

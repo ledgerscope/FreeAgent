@@ -5,10 +5,8 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class JournalSet : UpdatableModel, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
+    public class JournalSet : ModelWithDate, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
     {
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("description")]
         public string Description { get; set; }
         [JsonProperty("tag")]

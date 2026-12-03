@@ -44,6 +44,11 @@ namespace FreeAgent.Client
 
             SetAuthentication(request);
 
+            if (!string.IsNullOrEmpty(Client.ApiVersionHeader))
+            {
+                request.AddHeader("X-Api-Version", Client.ApiVersionHeader);
+            }
+
             return request;
         }
     }

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class Timeslip : UpdatableModel, IRemoveUrlOnSerialization
+    public class Timeslip : ModelWithDate, IRemoveUrlOnSerialization
     {
         [JsonProperty("user")]
         public Uri User { get; set; }
@@ -13,8 +13,6 @@ namespace FreeAgent.Models
         public Uri Project { get; set; }
         [JsonProperty("task")]
         public Uri Task { get; set; }
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("hours")]
         public decimal Hours { get; set; }
         [JsonProperty("comment")]

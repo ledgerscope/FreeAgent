@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace FreeAgent.Models
 {
-    public class Expense : UpdatableModel, IAttachmentModel, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
+    public class Expense : ModelWithDate, IAttachmentModel, IRemoveUrlOnSerialization, IRemoveRecurringOnSerialization
     {
         [JsonProperty("user")]
         public Uri User { get; set; }
@@ -13,8 +13,6 @@ namespace FreeAgent.Models
         public string Type { get; set; }
         [JsonProperty("category")]
         public Uri Category { get; set; } // TODO_FA: Uri or string ?
-        [JsonProperty("dated_on")]
-        public DateTime DatedOn { get; set; }
         [JsonProperty("currency")]
         public string Currency { get; set; }
         [JsonProperty("gross_value")]

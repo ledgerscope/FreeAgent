@@ -27,6 +27,12 @@ namespace FreeAgent.Client
 
         public const string Version = "2";
 
+        /// <summary>
+        /// Optional value sent as the X-Api-Version header on every API request.
+        /// Leave null or empty to omit the header.
+        /// </summary>
+        public string ApiVersionHeader { get; set; }
+
         public static WebProxy Proxy = null;
 
         /// <summary>
